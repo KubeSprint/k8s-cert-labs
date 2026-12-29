@@ -21,9 +21,9 @@ labels: enhancement
 Describe the broken state, outage, security flaw, or YAML pattern the learner needs to work through.
 
 ## 4. Proposed Verification Step
-How should the learner verify they successfully solved the lab?
+How should the learner verify they successfully solved the lab? # Example: kubectl get pods -n demo shows Running (1/1)
 ```bash
-# Example: kubectl get pods -n demo shows Running (1/1)
+```
 ## 5. Target Domain & Subject (Check all that apply)
 
 ### CKA Domains (Kubernetes v1.37 Syllabus)
