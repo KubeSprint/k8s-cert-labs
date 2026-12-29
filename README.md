@@ -32,7 +32,7 @@ Install the latest recommended versions before starting the labs:
 <summary><b>Fast CLI Install (Linux x86_64)</b></summary>
 
 ```bash
-# 1. Docker Engine (quick script for dev/test machines)
+# 1. Docker Engine (quick script)
 curl -fsSL https://get.docker.com | sudo sh
 
 # 2. kubectl (latest stable v1.38.x)
@@ -45,6 +45,40 @@ chmod +x ./kind && sudo mv ./kind /usr/local/bin/kind
 ```
 </details>
 
+<details>
+<summary><b>Fast CLI Install on macOS (Homebrew)</b></summary>
+
+```bash
+# 1. Docker Desktop (open the Docker app once after install to start the daemon)
+brew install --cask docker
+
+# 2. kubectl (latest stable v1.38.x)
+brew install kubectl
+
+# 3. kind (latest stable)
+brew install kind
+```
+</details>
+
+#### ✅ Verify Your Installation
+Run these commands to confirm all three tools are installed and ready:
+
+```bash
+docker --version && docker info --format '{{.ServerVersion}}'
+kubectl version --client
+kind version
+```
+
+**Expected output (similar to):**
+```text
+Docker version 29.x.x, build ...
+29.x.x
+Client Version: v1.38.x
+Kustomize Version: v5.x.x
+kind v0.33.0 go1.2x.x linux/amd64   # (or darwin/arm64 on Apple Silicon)
+```
+
+> **Troubleshooting tip:** If `docker info` prints `Cannot connect to the Docker daemon`, start the Docker Desktop app (macOS) or run `sudo systemctl start docker` (Linux) before creating the `kind` cluster.
 ### 2. Clone & Boot Your Cluster
 ```bash
 git clone https://github.com/KubeSprint/k8s-cert-labs.git
