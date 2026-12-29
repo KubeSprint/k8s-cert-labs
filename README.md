@@ -43,6 +43,24 @@ sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl && rm kubect
 curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.33.0/kind-linux-amd64
 chmod +x ./kind && sudo mv ./kind /usr/local/bin/kind
 ```
+
+#### ✅ Verify Your Installation
+Run these commands to confirm all three tools are installed and ready:
+
+```bash
+docker --version && docker info --format '{{.ServerVersion}}'
+kubectl version --client
+kind version
+```
+
+**Expected output (similar to):**
+```text
+Docker version 29.x.x, build ...
+29.x.x
+Client Version: v1.38.x
+Kustomize Version: v5.x.x
+kind v0.33.0 go1.2x.x linux/amd64   # (or darwin/arm64 on Apple Silicon)
+```
 </details>
 
 <details>
@@ -58,7 +76,6 @@ brew install kubectl
 # 3. kind (latest stable)
 brew install kind
 ```
-</details>
 
 #### ✅ Verify Your Installation
 Run these commands to confirm all three tools are installed and ready:
@@ -79,6 +96,9 @@ kind v0.33.0 go1.2x.x linux/amd64   # (or darwin/arm64 on Apple Silicon)
 ```
 
 > **Troubleshooting tip:** If `docker info` prints `Cannot connect to the Docker daemon`, start the Docker Desktop app (macOS) or run `sudo systemctl start docker` (Linux) before creating the `kind` cluster.
+</details>
+
+
 ### 2. Clone & Boot Your Cluster
 ```bash
 git clone https://github.com/KubeSprint/k8s-cert-labs.git
