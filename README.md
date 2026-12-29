@@ -1,2 +1,162 @@
-# k8s-cert-labs
-Hands-on Cloud Native &amp; Kubernetes certification labs (CKA, CKS &amp; more). Practice real-world troubleshooting, Gateway API, RBAC, Pod Security Standards, Supply Chain &amp; Runtime security. Plus clean YAML references and exam cheatsheets - built to grow across the CNCF ecosystem.
+
+**Hands-on Cloud Native & Kubernetes certification labs (CKA, CKS & more).**  
+Hands-on Cloud Native &amp; Kubernetes certification labs (CKA, CKS &amp; more). Practice real-world troubleshooting, Gateway API, RBAC, Pod Security Standards, Supply Chain &amp; Runtime security and more. Plus clean YAML references and exam cheatsheets - built to grow across the CNCF ecosystem.
+
+[![Kubernetes](https://img.shields.io/badge/Kubernetes-v1.38-326CE5?logo=kubernetes&logoColor=white)](https://kubernetes.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](.github/ISSUE_TEMPLATE/)
+[![Tracks](https://img.shields.io/badge/Tracks-CKA%20%7C%20CKS%20%7C%20More-orange)](#target-skills--certification-roadmap)
+
+[⚡ Quick Start](#-quick-start-2-minute-local-multi-node-cluster) ·
+[CKA Track](#priority-track-cka-certified-kubernetes-administrator) ·
+[CKS Track](#security-track-cks-certified-kubernetes-security-specialist) ·
+[YAML References](#-repository-map) ·
+[Cheatsheets](#-what-you-get-features--capabilities)
+
+---
+
+## ⚡ Quick Start: 2-Minute Local Multi-Node Cluster
+
+No long theory. Spin up a local 3-node Kubernetes cluster in minutes and start breaking & fixing workloads right away.
+
+### 1. Prerequisites
+Install the latest recommended versions before starting the labs:
+
+| Tool | Recommended Version | Official Install Guide |
+| :--- | :--- | :--- |
+| **Docker** | Engine `29.x` (or Docker Desktop) | [Install Docker Engine](https://docs.docker.com/engine/install/) · [Quick script (Linux)](https://docs.docker.com/get-docker/engine/) |
+| **`kubectl`** | `v1.38.0` *(or ±1 minor of cluster)* | [Linux / macOS / Windows docs](https://kubernetes.io/docs/tasks/tools/) · [Check latest](https://dl.k8s.io/release/stable.txt) |
+| **`kind`** | `v0.33.0` *(default K8s `v1.37.0`)* | [kind Quick Start](https://kind.sigs.k8s.io/docs/user/quick-start/) · [GitHub Releases](https://github.com/kubernetes-sigs/kind/releases) |
+
+<details>
+<summary><b>Fast CLI Install (Linux x86_64)</b></summary>
+
+```bash
+# 1. Docker Engine (quick script for dev/test machines)
+curl -fsSL https://get.docker.com | sudo sh
+
+# 2. kubectl (latest stable v1.38.x)
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl && rm kubectl
+
+# 3. kind v0.33.0
+curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.33.0/kind-linux-amd64
+chmod +x ./kind && sudo mv ./kind /usr/local/bin/kind
+```
+</details>
+
+### 2. Clone & Boot Your Cluster
+```bash
+git clone https://github.com/kubesprint/cloud-native-labs.git
+cd cloud-native-labs
+
+# Create a 3-node cluster (1 control-plane + 2 workers)
+kind create cluster --name kubesprint --config 00-setup/kind-cluster-config.yaml
+
+# Verify all nodes are Ready
+kubectl get nodes -o wide
+```
+
+### 3. Exam Speed Habits (`kubectl`)
+```bash
+alias k=kubectl
+export do="--dry-run=client -o yaml"
+```
+*(See `00-setup/kubectl-aliases-and-kuberc.md` for full speed tips and `kuberc` GA setup.)*
+
+### 4. Cleanup
+```bash
+kind delete cluster --name kubesprint
+```
+
+---
+
+## ✨ What You Get (Features & Capabilities)
+
+- **Reproducible Broken Clusters:** Real-world outage and misconfiguration labs you can spin up and reset in seconds via `setup.sh`.
+- **Anti-Spoiler Solutions:** Every lab isolates its root cause analysis, verification commands, and final fix inside a dedicated `solution/` folder.
+- **Copy-Paste YAML Field Manual:** Clean, validated reference manifests organized by Kubernetes resource type (`references/`).
+- **Searchable Markdown Cheatsheets:** Fast-lookup troubleshooting flows and comparison tables (e.g., `CrashLoopBackOff`, `PV/PVC/StorageClass`) stored in `00-setup/cheatsheets/`.
+- **Kubernetes v1.38+ Security Watch:** Hands-on coverage of emerging exam and production topics (`kuberc` GA, `seccompProfile.type: OCI`, OIDC/RSA key updates).
+
+---
+
+## How Each Lab Works
+
+Every scenario inside `cka/` and `cks/` is self-contained and follows the same 3-part layout:
+1. **`README.md`** — Problem statement, constraints, and optional hints.
+2. **`setup.sh`** — Injects the broken state or security flaw into your local cluster.
+3. **`solution/fix.md`** — Step-by-step diagnosis, exact `kubectl` commands, and verified fix.
+
+```bash
+# Example workflow
+cd cka/01-workloads-and-scheduling/hpa-pending-pod
+bash setup.sh          # Break the cluster
+# ... diagnose and fix the issue ...
+cat solution/fix.md    # Verify your solution
+```
+
+---
+
+## 🎯 Target Skills & Certification Roadmap
+
+### Priority Track: CKA (Certified Kubernetes Administrator)
+Aligned with the latest CNCF curriculum updates, giving **first priority to newly emphasized and high-weight domains**:
+
+| Domain | Weight | Target Skills & Priority Focus |
+| :--- | :---: | :--- |
+| **Troubleshooting** | **30–31%** | 🔥 *Top Priority:* Multi-component failures, `CrashLoopBackOff`, `ImagePullBackOff`, DNS/networking debugging, Metrics Server & CRI log access |
+| **Cluster Architecture, Install & Config** | **25%** | `kubeadm` setup & upgrades, `etcd` backup/restore, **Advanced RBAC**, **Pod Security Standards (PSS)** |
+| **Services & Networking** | **20–22%** | 🔥 *New Field Priority:* **Gateway API** (`GatewayClass`, `Gateway`, `HTTPRoute`), Ingress, Services, CoreDNS, NetworkPolicies |
+| **Workloads & Scheduling** | **12–15%** | Deployments, StatefulSets, DaemonSets, Jobs, HPA, PDB, requests/limits, node affinity, taints & tolerations |
+| **Storage** | **10%** | 🔥 *Enhanced Focus:* **Custom StorageClasses & Dynamic Provisioning**, PV/PVC binding modes, volume troubleshooting |
+
+### Security Track: CKS (Certified Kubernetes Security Specialist)
+
+| Domain | Weight | Target Skills |
+| :--- | :---: | :--- |
+| **Minimize Microservice Vulnerabilities** | **20%** | PSS (`restricted`/`baseline`), SecurityContexts, Secrets management, sandboxing, mTLS |
+| **Supply Chain Security** | **20%** | Minimal base images, SBOMs, `trivy`, `cosign`, static manifest analysis, admission policies |
+| **Monitoring, Logging & Runtime Security** | **20%** | Threat detection, Falco rules, runtime immutability, Kubernetes Audit Logs |
+| **Cluster Setup** | **15%** | Default-deny NetworkPolicies, CIS Benchmarks (`kube-bench`), Ingress with TLS |
+| **Cluster Hardening** | **15%** | Least-privilege RBAC, ServiceAccount hardening, API server restrictions, safe upgrades |
+| **System Hardening** | **10%** | Least-privilege host OS, IAM, minimizing network surface, `AppArmor`, `seccomp` |
+
+> **Planned Expansions:** `CKAD`, `KCNA`, `KCSA`, `Terraform`, and `GitOps (ArgoCD)`.
+
+---
+
+## 📂 Repository Map
+
+```text
+cloud-native-labs/
+├── README.md                        # Quick Start, target skills & roadmap
+├── LICENSE                          # MIT License
+├── .github/
+│   ├── workflows/                   # Automated YAML validation (yamllint / kubeconform)
+│   └── ISSUE_TEMPLATE/              # Bug reports & new scenario suggestions
+├── 00-setup/                        # Kind cluster config, kubectl aliases, Markdown cheatsheets
+├── cka/                             # CKA labs organized by exam domain
+│   ├── 01-workloads-and-scheduling/
+│   ├── 02-cluster-maintenance/
+│   └── 03-storage/
+├── cks/                             # CKS labs organized by security domain
+│   ├── 01-pod-security/
+│   ├── 02-networking/
+│   ├── 03-rbac-least-privilege/
+│   └── 04-k8s-v138-security-watch/
+└── references/                      # Clean, copy-paste-ready YAML templates
+    ├── workloads/
+    ├── security/
+    └── cluster/
+```
+
+---
+
+## 🤝 Contributing, Roadmap & License
+
+Found a broken manifest, a typo, or a real-world Kubernetes outage you'd like to turn into a lab?
+- **Suggest a scenario:** Open an Issue using the templates in `.github/ISSUE_TEMPLATE/`.
+- **Submit a fix or lab:** Fork the repo, add your scenario following the 3-file anatomy, and open a Pull Request.
+
+**License:** This project is licensed under the [MIT License](LICENSE).
