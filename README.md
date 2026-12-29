@@ -1,6 +1,6 @@
 
 **Hands-on Cloud Native & Kubernetes certification labs (CKA, CKS & more).**  
-Hands-on Cloud Native &amp; Kubernetes certification labs (CKA, CKS &amp; more). Practice real-world troubleshooting, Gateway API, RBAC, Pod Security Standards, Supply Chain &amp; Runtime security and more. Plus clean YAML references and exam cheatsheets - built to grow across the CNCF ecosystem.
+Practice real-world troubleshooting, Gateway API, RBAC, Pod Security Standards, Supply Chain &amp; Runtime security and more. Plus clean YAML references and exam cheatsheets - built to grow across the CNCF ecosystem.
 
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-v1.38-326CE5?logo=kubernetes&logoColor=white)](https://kubernetes.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -47,11 +47,11 @@ chmod +x ./kind && sudo mv ./kind /usr/local/bin/kind
 
 ### 2. Clone & Boot Your Cluster
 ```bash
-git clone https://github.com/kubesprint/cloud-native-labs.git
-cd cloud-native-labs
+git clone https://github.com/KubeSprint/k8s-cert-labs.git
+cd k8s-cert-labs
 
 # Create a 3-node cluster (1 control-plane + 2 workers)
-kind create cluster --name kubesprint --config 00-setup/kind-cluster-config.yaml
+kind create cluster --name KubeSprint --config 00-setup/kind-cluster-config.yaml
 
 # Verify all nodes are Ready
 kubectl get nodes -o wide
@@ -66,7 +66,7 @@ export do="--dry-run=client -o yaml"
 
 ### 4. Cleanup
 ```bash
-kind delete cluster --name kubesprint
+kind delete cluster --name KubeSprint
 ```
 
 ---
@@ -97,7 +97,7 @@ cat solution/fix.md    # Verify your solution
 ```
 
 ---
-
+<a id="target-skills--certification-roadmap"></a>
 ## 🎯 Target Skills & Certification Roadmap
 
 ### Priority Track: CKA (Certified Kubernetes Administrator)
@@ -122,14 +122,14 @@ Aligned with the latest CNCF curriculum updates, giving **first priority to newl
 | **Cluster Hardening** | **15%** | Least-privilege RBAC, ServiceAccount hardening, API server restrictions, safe upgrades |
 | **System Hardening** | **10%** | Least-privilege host OS, IAM, minimizing network surface, `AppArmor`, `seccomp` |
 
-> **Planned Expansions:** `CKAD`, `KCNA`, `KCSA`, `Terraform`, and `GitOps (ArgoCD)`.
+> **Planned Expansions:** `CKAD`, `KCNA`, `KCSA`, `Openshift`, and `GitOps (ArgoCD)`.
 
 ---
 
 ## 📂 Repository Map
 
 ```text
-cloud-native-labs/
+k8s-cert-labs/
 ├── README.md                        # Quick Start, target skills & roadmap
 ├── LICENSE                          # MIT License
 ├── .github/
